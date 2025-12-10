@@ -1,0 +1,2265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚭 مسابقة مناهضة التدخين</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2d6a4f;
+            --secondary: #40916c;
+            --accent: #52b788;
+            --light: #d8f3dc;
+            --dark: #1b4332;
+            --danger: #e76f51;
+            --success: #2a9d8f;
+            --warning: #e9c46a;
+            --gray: #95a5a6;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --radius: 16px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            direction: rtl;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(to left, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 0 0 var(--radius) var(--radius);
+            padding: 25px 0;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .app-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .team-members {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+        }
+
+        .creator-supervisor {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 15px;
+        }
+
+        .creator, .supervisor {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 25px;
+            border-radius: var(--radius);
+            font-size: 1.1rem;
+        }
+
+        .supervisor-info {
+            font-size: 0.9rem;
+            margin-top: 5px;
+            color: var(--light);
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-title {
+            color: var(--dark);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title i {
+            color: var(--secondary);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        input, select, button, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(64, 145, 108, 0.2);
+        }
+
+        button {
+            background: linear-gradient(to left, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        button:hover {
+            background: linear-gradient(to left, var(--dark), var(--primary));
+            transform: translateY(-2px);
+        }
+
+        button.danger {
+            background: linear-gradient(to left, #c0392b, #e74c3c);
+        }
+
+        button.danger:hover {
+            background: linear-gradient(to left, #a93226, #c0392b);
+        }
+
+        button.success {
+            background: linear-gradient(to left, #27ae60, #2ecc71);
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: var(--radius);
+            border-top: 5px solid var(--secondary);
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        .progress-container {
+            margin-top: 20px;
+        }
+
+        .progress-bar {
+            height: 25px;
+            background-color: #e0e0e0;
+            border-radius: 50px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--accent), var(--success));
+            border-radius: 50px;
+            width: 0%;
+            transition: width 1s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        /* Timer Styles */
+        .timer-container {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: var(--radius);
+        }
+
+        .timer-display {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 20px 0;
+            font-family: monospace;
+        }
+
+        .breathing-animation {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            margin: 20px auto;
+            animation: none;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.3); opacity: 1; }
+        }
+
+        .breathing-phase {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: 15px;
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        /* Tips Section */
+        .tips-container {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .tip {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #fff9c4 0%, #fff176 100%);
+            border-radius: var(--radius);
+            opacity: 0;
+            transform: translateX(100%);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .tip.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .tip-icon {
+            font-size: 2rem;
+            color: var(--warning);
+            margin-bottom: 10px;
+        }
+
+        /* Todo & Prayer Styles */
+        .todo-input-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .todo-input-container input {
+            flex: 1;
+            font-size: 1.1rem;
+            padding-right: 50px;
+        }
+
+        .todo-input-container .char-counter {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .todo-item, .prayer-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-right: 5px solid var(--gray);
+            transition: var(--transition);
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .todo-item:hover, .prayer-item:hover {
+            background: #e9ecef;
+        }
+
+        .todo-item.completed {
+            border-right-color: var(--success);
+            opacity: 0.7;
+        }
+
+        .todo-text {
+            flex: 1;
+            margin-right: 15px;
+            transition: var(--transition);
+            font-size: 1.1rem;
+            word-break: break-word;
+        }
+
+        .todo-item.completed .todo-text {
+            text-decoration: line-through;
+            color: var(--gray);
+        }
+
+        .todo-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .todo-actions button {
+            width: auto;
+            padding: 8px 12px;
+            font-size: 0.9rem;
+        }
+
+        .prayer-item {
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .prayer-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .prayer-checkbox {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 3px solid var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .prayer-item.completed .prayer-checkbox {
+            background-color: var(--success);
+            border-color: var(--success);
+        }
+
+        .prayer-item.completed .prayer-checkbox::after {
+            content: '✓';
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Achievement & Statistics */
+        .achievement-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .time-period-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .time-period-selector button {
+            width: auto;
+            padding: 10px 20px;
+        }
+
+        .time-period-selector button.active {
+            background: linear-gradient(to left, var(--dark), var(--primary));
+        }
+
+        .achievement-card {
+            text-align: center;
+            padding: 20px;
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            animation: fadeIn 0.6s ease;
+        }
+
+        .achievement-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .achievement-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        /* Milestones */
+        .milestone-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .milestone {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .milestone.unlocked {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-right: 5px solid var(--success);
+        }
+
+        .milestone-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        .milestone.unlocked .milestone-icon {
+            background: var(--success);
+            color: white;
+        }
+
+        .milestone-content {
+            flex: 1;
+        }
+
+        .milestone-title {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .milestone-desc {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* Footer Styles */
+        footer {
+            background: linear-gradient(to left, var(--dark), var(--primary));
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+            direction: rtl;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--light);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .creator-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .creator-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+        }
+
+        .creator-details h4 {
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-item i {
+            color: var(--accent);
+        }
+
+        .course-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .course-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .course-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+
+        .course-item a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .course-item a:hover {
+            color: var(--accent);
+        }
+
+        .thank-you {
+            text-align: center;
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            font-size: 0.9rem;
+        }
+
+        /* Courses Section */
+        .courses-section {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .video-item {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .video-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .video-info {
+            padding: 15px;
+        }
+
+        .video-info h4 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .video-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .watch-btn {
+            display: block;
+            text-align: center;
+            margin-top: 10px;
+            background: var(--secondary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .watch-btn:hover {
+            background: var(--primary);
+        }
+
+        /* Detailed Statistics */
+        .detailed-stats {
+            margin-top: 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius);
+            border: 1px solid #e0e0e0;
+        }
+
+        .stat-box h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .stat-detail {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        /* Quit Days Selector */
+        .quit-days-selector {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .quit-days-selector select {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            background: var(--white);
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            transform: translateY(-100px);
+            transition: transform 0.5s ease;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .notification.show {
+            transform: translateY(0);
+        }
+
+        .notification.success {
+            border-right: 5px solid var(--success);
+        }
+
+        .notification.warning {
+            border-right: 5px solid var(--warning);
+        }
+
+        .notification.info {
+            border-right: 5px solid var(--secondary);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--light);
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 12px 25px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gray);
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .app-title {
+                font-size: 2rem;
+            }
+            
+            .dashboard, .achievement-container, .stats-grid, .video-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .creator-supervisor {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .timer-display {
+                font-size: 2.5rem;
+            }
+            
+            .action-buttons, .timer-controls {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .creator-info {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .currency-badge {
+            background: var(--accent);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1 class="app-title"><i class="fas fa-smoking-ban"></i> 🚭 مسابقة مناهضة التدخين</h1>
+                <div class="team-members">كريم زين – إياد – أسامة</div>
+                <div class="creator-supervisor">
+                    <div class="creator">مطور التطبيق: كريم زين</div>
+                    <div class="supervisor">
+                        تحت إشراف: الأخصائية الاجتماعية ناني فاروق
+                        <div class="supervisor-info">مدرسة بلال بن رباح الثانوية المشتركة</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="disclaimer card">
+            <i class="fas fa-exclamation-triangle"></i>
+            <strong>تنبيه:</strong> هذا التطبيق هو لأغراض تعليمية وتوعوية فقط، وليس بديلاً عن الاستشارة الطبية. وهو يهدف إلى مساعدتك في تتبع عاداتك اليومية والتقدم الشخصي.
+        </div>
+
+        <!-- User Input Form -->
+        <div class="card" id="inputForm">
+            <h2 class="card-title"><i class="fas fa-user-edit"></i> معلومات المستخدم</h2>
+            <form id="userForm">
+                <div class="form-group">
+                    <label for="userName">الاسم:</label>
+                    <input type="text" id="userName" required placeholder="أدخل اسمك">
+                </div>
+                
+                <div class="form-group">
+                    <label for="dailyCigarettes">عدد السجائر المتوقع يومياً:</label>
+                    <input type="number" id="dailyCigarettes" min="1" max="100" required placeholder="مثال: 20">
+                </div>
+                
+                <div class="form-group">
+                    <label for="packPrice">سعر العلبة (بالجنيه المصري):</label>
+                    <input type="number" id="packPrice" min="1" max="200" required placeholder="مثال: 45">
+                    <span class="currency-badge">ج.م</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cigarettesPerPack">عدد السجائر في العلبة:</label>
+                    <input type="number" id="cigarettesPerPack" min="1" max="50" required placeholder="مثال: 20">
+                </div>
+                
+                <div class="form-group">
+                    <label for="quitDays">عدد أيام التوقف المستهدف:</label>
+                    <div class="quit-days-selector">
+                        <select id="quitDays" required>
+                            <option value="">اختر عدد الأيام</option>
+                            <option value="7">أسبوع (7 أيام)</option>
+                            <option value="14">أسبوعين (14 يوم)</option>
+                            <option value="30">شهر (30 يوم)</option>
+                            <option value="60">شهرين (60 يوم)</option>
+                            <option value="90">3 أشهر (90 يوم)</option>
+                            <option value="180">6 أشهر (180 يوم)</option>
+                            <option value="365">سنة (365 يوم)</option>
+                            <option value="custom">مخصص</option>
+                        </select>
+                        <input type="number" id="customQuitDays" class="hidden" placeholder="عدد الأيام المخصص" min="1" max="1000">
+                    </div>
+                </div>
+                
+                <button type="submit" class="pulse"><i class="fas fa-play-circle"></i> ابدأ المتابعة</button>
+            </form>
+        </div>
+
+        <!-- Main Dashboard (Hidden initially) -->
+        <div id="mainDashboard" class="hidden">
+            <!-- Tabs Navigation -->
+            <div class="tabs">
+                <div class="tab active" data-tab="dashboard">لوحة المتابعة</div>
+                <div class="tab" data-tab="achievements">الإنجازات</div>
+                <div class="tab" data-tab="milestones">المحطات</div>
+                <div class="tab" data-tab="courses">دورات توعوية</div>
+                <div class="tab" data-tab="tools">الأدوات</div>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div class="tab-content active" id="dashboardTab">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-chart-line"></i> لوحة المتابعة اليومية</h2>
+                    <div id="welcomeMessage" class="form-group"></div>
+                    
+                    <div class="dashboard">
+                        <div class="stat-card">
+                            <div class="stat-label">المتوقع يومياً</div>
+                            <div class="stat-value" id="expectedDaily">0</div>
+                            <div class="stat-label">سجارة</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-label">دخنت اليوم</div>
+                            <div class="stat-value" id="smokedToday">0</div>
+                            <div class="stat-label">سجارة</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-label">تجنبت اليوم</div>
+                            <div class="stat-value" id="avoidedToday">0</div>
+                            <div class="stat-label">سجارة</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-label">وفرت مالياً</div>
+                            <div class="stat-value" id="moneySaved">0</div>
+                            <div class="stat-label">ج.م</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-text">
+                            <span>نسبة الإنجاز اليومي</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button id="smokeBtn"><i class="fas fa-smoking"></i> دخّنت سيجارة</button>
+                        <button id="cravingBtn"><i class="fas fa-wind"></i> أشعر برغبة في التدخين</button>
+                        <button id="resetDayBtn"><i class="fas fa-redo"></i> إعادة ضبط اليوم</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements Tab -->
+            <div class="tab-content" id="achievementsTab">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-trophy"></i> إنجازاتي الشهرية</h2>
+                    
+                    <div class="time-period-selector">
+                        <button class="period-btn active" data-period="monthly">هذا الشهر</button>
+                        <button class="period-btn" data-period="alltime">الإجمالي</button>
+                    </div>
+                    
+                    <div class="achievement-container">
+                        <div class="achievement-card">
+                            <i class="fas fa-smoking-ban"></i>
+                            <div class="stat-label">السجائر المتجنبة</div>
+                            <div class="achievement-value" id="achievementAvoided">0</div>
+                        </div>
+                        
+                        <div class="achievement-card">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <div class="stat-label">المال المُوفر</div>
+                            <div class="achievement-value" id="achievementMoney">0</div>
+                            <div class="stat-label">ج.م</div>
+                        </div>
+                        
+                        <div class="achievement-card">
+                            <i class="fas fa-heartbeat"></i>
+                            <div class="stat-label">الرغبات المتغلب عليها</div>
+                            <div class="achievement-value" id="achievementCravings">0</div>
+                        </div>
+                        
+                        <div class="achievement-card">
+                            <i class="fas fa-calendar-check"></i>
+                            <div class="stat-label">أيام متتالية</div>
+                            <div class="achievement-value" id="achievementStreak">0</div>
+                            <div class="stat-label">يوم</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Detailed Statistics -->
+                    <div class="detailed-stats">
+                        <h3 style="margin-top: 30px; color: var(--dark); border-bottom: 2px solid var(--light); padding-bottom: 10px;">
+                            <i class="fas fa-chart-bar"></i> إحصائيات مفصلة
+                        </h3>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <h4>الإحصائيات الشهرية</h4>
+                                <div class="stat-detail">
+                                    <span>الأيام المتابعة:</span>
+                                    <span id="monthlyDays">0</span>
+                                </div>
+                                <div class="stat-detail">
+                                    <span>السجائر المتجنبة:</span>
+                                    <span id="monthlyAvoided">0</span>
+                                </div>
+                                <div class="stat-detail">
+                                    <span>المال المُوفر:</span>
+                                    <span id="monthlyMoney">0</span> ج.م
+                                </div>
+                                <div class="stat-detail">
+                                    <span>الرغبات المتغلب عليها:</span>
+                                    <span id="monthlyCravings">0</span>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-box">
+                                <h4>الإحصائيات الإجمالية</h4>
+                                <div class="stat-detail">
+                                    <span>إجمالي الأيام:</span>
+                                    <span id="totalDays">0</span>
+                                </div>
+                                <div class="stat-detail">
+                                    <span>إجمالي السجائر المتجنبة:</span>
+                                    <span id="totalAvoided">0</span>
+                                </div>
+                                <div class="stat-detail">
+                                    <span>إجمالي المال المُوفر:</span>
+                                    <span id="totalMoney">0</span> ج.م
+                                </div>
+                                <div class="stat-detail">
+                                    <span>إجمالي الرغبات المتغلب عليها:</span>
+                                    <span id="totalCravings">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Milestones Tab -->
+            <div class="tab-content" id="milestonesTab">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-flag-checkered"></i> المحطات والإنجازات</h2>
+                    
+                    <div class="milestone-container" id="milestonesList">
+                        <!-- Milestones will be added here dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Courses Tab -->
+            <div class="tab-content" id="coursesTab">
+                <div class="courses-section">
+                    <h2 class="card-title"><i class="fas fa-graduation-cap"></i> دورات توعوية عن أضرار التدخين</h2>
+                    <p style="margin-bottom: 20px; color: var(--dark);">مجموعة من الفيديوهات التعليمية التي تساعدك على فهم أضرار التدخين وطرق الإقلاع عنه.</p>
+                    
+                    <div class="video-grid" id="coursesList">
+                        <!-- Courses will be added here dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools Tab -->
+            <div class="tab-content" id="toolsTab">
+                <!-- Breathing Timer -->
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-hourglass-half"></i> تمرين الاسترخاء (5 دقائق)</h2>
+                    <div class="timer-container">
+                        <div class="breathing-animation" id="breathingCircle"></div>
+                        <div class="timer-display" id="timerDisplay">05:00</div>
+                        <div class="breathing-phase" id="breathingPhase">استعد للبدء</div>
+                        <div class="timer-controls">
+                            <button id="startTimerBtn"><i class="fas fa-play"></i> بدء التمرين</button>
+                            <button id="pauseTimerBtn" class="hidden"><i class="fas fa-pause"></i> إيقاف مؤقت</button>
+                            <button id="stopTimerBtn"><i class="fas fa-stop"></i> إيقاف</button>
+                        </div>
+                        <p style="margin-top: 20px; color: var(--dark);">
+                            <i class="fas fa-info-circle"></i> هذا تمرين استرخاء تعليمي: شهيق 4 ثوانٍ، حبس النفس 4 ثوانٍ، زفير 4 ثوانٍ.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Daily Tips -->
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-lightbulb"></i> نصائح للتوقف عن التدخين</h2>
+                    <div class="tips-container">
+                        <div class="tip active" id="tip1">
+                            <div class="tip-icon"><i class="fas fa-heart"></i></div>
+                            <h3>اشغل نفسك</h3>
+                            <p>عند الشعور برغبة في التدخين، اشغل نفسك بنشاط آخر مثل المشي، شرب الماء، أو التحدث مع صديق.</p>
+                        </div>
+                        
+                        <div class="tip" id="tip2">
+                            <div class="tip-icon"><i class="fas fa-brain"></i></div>
+                            <h3>تجنب المحفزات</h3>
+                            <p>ابتعد عن الأماكن والموقف التي تدفعك للتدخين مثل المقاهي أو فترات الراحة الطويلة.</p>
+                        </div>
+                        
+                        <div class="tip" id="tip3">
+                            <div class="tip-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                            <h3>كافئ نفسك</h3>
+                            <p>خصص المال الذي توفرّه من عدم التدخين لمكافأة نفسك بهدايا أو أنشطة تستمتع بها.</p>
+                        </div>
+                        
+                        <div class="tip" id="tip4">
+                            <div class="tip-icon"><i class="fas fa-users"></i></div>
+                            <h3>اطلب الدعم</h3>
+                            <p>أخبر عائلتك وأصدقائك بقرارك واطلب منهم دعمك وتذكيرك بأهدافك.</p>
+                        </div>
+                        
+                        <div class="tip" id="tip5">
+                            <div class="tip-icon"><i class="fas fa-lungs"></i></div>
+                            <h3>تذكر الفوائد</h3>
+                            <p>فكّر في الفوائد الصحية الفورية مثل تحسن التنفس ونظافة الفم والملابس.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- To-Do List -->
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-tasks"></i> قائمة مكافحة الرغبة</h2>
+                    <div class="todo-input-container">
+                        <input type="text" id="todoInput" placeholder="اكتب نشاطاً بديلاً عن التدخين..." maxlength="100">
+                        <span class="char-counter" id="charCounter">0/100</span>
+                        <button id="addTodoBtn"><i class="fas fa-plus"></i> إضافة</button>
+                    </div>
+                    <div id="todoList">
+                        <!-- Todo items will be added here dynamically -->
+                    </div>
+                </div>
+
+                <!-- Prayer Tracker -->
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-mosque"></i> متابعة الصلوات</h2>
+                    <div id="prayerList">
+                        <!-- Prayer items will be added here dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reset Section -->
+        <div class="reset-section card">
+            <button id="resetAllBtn" class="danger"><i class="fas fa-trash-alt"></i> إعادة ضبط جميع البيانات</button>
+            <p style="margin-top: 10px; color: var(--gray); font-size: 0.9rem;">
+                سيؤدي هذا إلى حذف جميع البيانات المحفوظة وإعادة التطبيق إلى حالته الأصلية.
+            </p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>معلومات المطور</h3>
+                    <div class="creator-info">
+                        <img src="https://via.placeholder.com/100/2d6a4f/ffffff?text=KZ" alt="كريم زين" class="creator-image" id="creatorImage">
+                        <div class="creator-details">
+                            <h4>كريم زين</h4>
+                            <p>مطور التطبيق</p>
+                            <p>طالب بمدرسة بلال بن رباح الثانوية</p>
+                        </div>
+                    </div>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>01012506826</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>karim.zain@example.com</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <div class="course-list">
+                        <div class="course-item">
+                            <a href="#coursesTab" onclick="switchTab('courses')">
+                                <i class="fas fa-play-circle"></i>
+                                <span>الدورات التوعوية</span>
+                            </a>
+                        </div>
+                        <div class="course-item">
+                            <a href="#dashboardTab" onclick="switchTab('dashboard')">
+                                <i class="fas fa-chart-line"></i>
+                                <span>لوحة المتابعة</span>
+                            </a>
+                        </div>
+                        <div class="course-item">
+                            <a href="#achievementsTab" onclick="switchTab('achievements')">
+                                <i class="fas fa-trophy"></i>
+                                <span>إنجازاتي</span>
+                            </a>
+                        </div>
+                        <div class="course-item">
+                            <a href="#toolsTab" onclick="switchTab('tools')">
+                                <i class="fas fa-tools"></i>
+                                <span>الأدوات المساعدة</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>تحت إشراف</h3>
+                    <div class="supervisor-info">
+                        <h4>الأخصائية الاجتماعية ناني فاروق</h4>
+                        <p>مدرسة بلال بن رباح الثانوية المشتركة</p>
+                        <p>الإشراف التربوي والاجتماعي</p>
+                    </div>
+                    <div class="team-info">
+                        <h4>فريق العمل:</h4>
+                        <p>كريم زين - إياد - أسامة</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="thank-you">
+                <i class="fas fa-heart" style="color: #ff6b6b; margin-left: 10px;"></i>
+                شكراً لثقتكم ودعمكم المستمر في مسيرة التوعية ضد أضرار التدخين. معاً نصنع جيلاً واعياً وصحياً.
+            </div>
+            
+            <div class="copyright">
+                © 2023 مسابقة مناهضة التدخين - تطبيق تعليمي توعوي | جميع الحقوق محفوظة
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <script>
+        // Application State
+        let userData = {
+            name: '',
+            dailyCigarettes: 0,
+            packPrice: 0,
+            cigarettesPerPack: 0,
+            quitDays: 30,
+            smokedToday: 0,
+            lastResetDate: null,
+            totalMoneySaved: 0,
+            totalCigarettesAvoided: 0,
+            cravingOvercomes: 0,
+            streakDays: 0,
+            lastActiveDate: null,
+            startDate: null,
+            monthlyStats: {
+                avoided: 0,
+                money: 0,
+                cravings: 0,
+                days: 0
+            }
+        };
+
+        // Milestones data
+        const milestones = [
+            { id: 1, title: "اليوم الأول", description: "أول يوم بدون تدخين", threshold: 1, type: "days" },
+            { id: 2, title: "أسبوع من الحرية", description: "7 أيام متتالية بدون تدخين", threshold: 7, type: "days" },
+            { id: 3, title: "شهر من الإنجاز", description: "30 يوم بدون تدخين", threshold: 30, type: "days" },
+            { id: 4, title: "توفير 100 جنيه", description: "وفرت 100 جنيه من عدم التدخين", threshold: 100, type: "money" },
+            { id: 5, title: "توفير 500 جنيه", description: "وفرت 500 جنيه من عدم التدخين", threshold: 500, type: "money" },
+            { id: 6, title: "تجنب 50 سيجارة", description: "تجنبت 50 سيجارة", threshold: 50, type: "cigarettes" },
+            { id: 7, title: "تجنب 200 سيجارة", description: "تجنبت 200 سيجارة", threshold: 200, type: "cigarettes" },
+            { id: 8, title: "التغلب على 10 رغبات", description: "تغلبت على 10 رغبات في التدخين", threshold: 10, type: "cravings" }
+        ];
+
+        // Courses data (YouTube videos about smoking cessation)
+        const courses = [
+            {
+                id: 1,
+                title: "كيف تتوقف عن التدخين في 5 أيام",
+                description: "خطوات عملية للإقلاع عن التدخين خلال أسبوع",
+                url: "https://youtu.be/112cc-vw0vE?si=iV55b2vYVp4DMpR2",
+                thumbnail: "https://img.youtube.com/vi/112cc-vw0vE/mqdefault.jpg"
+            },
+            {
+                id: 2,
+                title: "أضرار التدخين على الرئة",
+                description: "تأثير التدخين على الجهاز التنفسي",
+                url: "https://youtu.be/LEjNfngbyS0?si=rjlMvv2yLmovmWrA",
+                thumbnail: "https://img.youtube.com/vi/LEjNfngbyS0/mqdefault.jpg"
+            },
+            {
+                id: 3,
+                title: "فوائد الإقلاع عن التدخين",
+                description: "كيف يتحسن جسمك بعد التوقف عن التدخين",
+                url: "https://youtu.be/1wYodEQjfEw?si=BCKnUspgURmWXXQ1",
+                thumbnail: "https://img.youtube.com/vi/1wYodEQjfEw/mqdefault.jpg"
+            },
+            {
+                id: 4,
+                title: "تمارين التنفس للإقلاع عن التدخين",
+                description: "تمارين تساعد في تقليل الرغبة في التدخين",
+                url: "https://youtu.be/XH7hL4xAe4E?si=dFP36YJN9KNy3Kfc",
+                thumbnail: "https://img.youtube.com/vi/XH7hL4xAe4E/mqdefault.jpg"
+            },
+            {
+                id: 5,
+                title: "نظام غذائي للمساعدة في الإقلاع",
+                description: "أطعمة تساعد في تقليل آثار انسحاب النيكوتين",
+                url: "https://youtu.be/AQ--aji4_sA?si=urhTwroaNta4NHC_",
+                thumbnail: "https://img.youtube.com/vi/AQ--aji4_sA/mqdefault.jpg"
+            },
+            {
+                id: 6,
+                title: "قصص نجاح في الإقلاع عن التدخين",
+                description: "تجارب حقيقية لأشخاص أقلعوا عن التدخين",
+                url: "https://youtu.be/EaaDFtCTGmw?si=sVfzi36SO_kyh3FK",
+                thumbnail: "https://img.youtube.com/vi/EaaDFtCTGmw/mqdefault.jpg"
+            },
+            {
+                id: 7,
+                title: "التدخين السلبي وأضراره",
+                description: "كيف يؤثر تدخينك على المحيطين بك",
+                url: "https://youtu.be/x8n2tMq9rgs?si=lzAT5oIc5f_jF6QB",
+                thumbnail: "https://img.youtube.com/vi/x8n2tMq9rgs/mqdefault.jpg"
+            },
+            {
+                id: 8,
+                title: "نصائح للتعامل مع الرغبة الشديدة",
+                description: "طرق عملية للتحكم في الرغبة في التدخين",
+                url: "https://youtu.be/mKFzqCdmKWc?si=m8d-nfujlUkzSq1H",
+                thumbnail: "https://img.youtube.com/vi/mKFzqCdmKWc/mqdefault.jpg"
+            }
+        ];
+
+        // Global variables
+        let timerInterval = null;
+        let timerSeconds = 300;
+        let timerRunning = false;
+        let breathingPhase = 'inhale';
+        let phaseSeconds = 4;
+        let currentTipIndex = 0;
+        let currentPeriod = 'monthly';
+
+        // DOM Elements
+        const inputForm = document.getElementById('inputForm');
+        const mainDashboard = document.getElementById('mainDashboard');
+        const userForm = document.getElementById('userForm');
+        const welcomeMessage = document.getElementById('welcomeMessage');
+        const expectedDailyEl = document.getElementById('expectedDaily');
+        const smokedTodayEl = document.getElementById('smokedToday');
+        const avoidedTodayEl = document.getElementById('avoidedToday');
+        const moneySavedEl = document.getElementById('moneySaved');
+        const progressPercent = document.getElementById('progressPercent');
+        const progressFill = document.getElementById('progressFill');
+        const smokeBtn = document.getElementById('smokeBtn');
+        const cravingBtn = document.getElementById('cravingBtn');
+        const resetDayBtn = document.getElementById('resetDayBtn');
+        const startTimerBtn = document.getElementById('startTimerBtn');
+        const pauseTimerBtn = document.getElementById('pauseTimerBtn');
+        const stopTimerBtn = document.getElementById('stopTimerBtn');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const breathingCircle = document.getElementById('breathingCircle');
+        const breathingPhaseEl = document.getElementById('breathingPhase');
+        const todoInput = document.getElementById('todoInput');
+        const addTodoBtn = document.getElementById('addTodoBtn');
+        const todoList = document.getElementById('todoList');
+        const prayerList = document.getElementById('prayerList');
+        const resetAllBtn = document.getElementById('resetAllBtn');
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const periodButtons = document.querySelectorAll('.period-btn');
+        const milestonesList = document.getElementById('milestonesList');
+        const coursesList = document.getElementById('coursesList');
+        const achievementAvoided = document.getElementById('achievementAvoided');
+        const achievementMoney = document.getElementById('achievementMoney');
+        const achievementCravings = document.getElementById('achievementCravings');
+        const achievementStreak = document.getElementById('achievementStreak');
+        const quitDaysSelect = document.getElementById('quitDays');
+        const customQuitDays = document.getElementById('customQuitDays');
+        const charCounter = document.getElementById('charCounter');
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserData();
+            setupEventListeners();
+            rotateTips();
+            loadTodoList();
+            loadPrayerTracker();
+            renderCourses();
+            checkDayReset();
+            updateStreak();
+            renderMilestones();
+            updateAchievements();
+            
+            // If user data exists, show dashboard
+            if (userData.name) {
+                showDashboard();
+                updateDashboard();
+            }
+        });
+
+        // Setup all event listeners
+        function setupEventListeners() {
+            userForm.addEventListener('submit', handleFormSubmit);
+            smokeBtn.addEventListener('click', handleSmoke);
+            cravingBtn.addEventListener('click', handleCraving);
+            resetDayBtn.addEventListener('click', resetDay);
+            startTimerBtn.addEventListener('click', startTimer);
+            pauseTimerBtn.addEventListener('click', pauseTimer);
+            stopTimerBtn.addEventListener('click', stopTimer);
+            addTodoBtn.addEventListener('click', addTodo);
+            
+            todoInput.addEventListener('input', function() {
+                charCounter.textContent = `${this.value.length}/100`;
+            });
+            
+            todoInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') addTodo();
+            });
+            
+            resetAllBtn.addEventListener('click', resetAllData);
+            
+            // Tab navigation
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+            
+            // Period buttons
+            periodButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    periodButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentPeriod = btn.getAttribute('data-period');
+                    updateAchievements();
+                });
+            });
+            
+            // Quit days selector
+            quitDaysSelect.addEventListener('change', function() {
+                if (this.value === 'custom') {
+                    customQuitDays.classList.remove('hidden');
+                    customQuitDays.required = true;
+                } else {
+                    customQuitDays.classList.add('hidden');
+                    customQuitDays.required = false;
+                }
+            });
+        }
+
+        // Handle form submission
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            userData.name = document.getElementById('userName').value;
+            userData.dailyCigarettes = parseInt(document.getElementById('dailyCigarettes').value);
+            userData.packPrice = parseInt(document.getElementById('packPrice').value);
+            userData.cigarettesPerPack = parseInt(document.getElementById('cigarettesPerPack').value);
+            
+            // Handle quit days selection
+            const quitDaysValue = quitDaysSelect.value;
+            if (quitDaysValue === 'custom') {
+                userData.quitDays = parseInt(customQuitDays.value) || 30;
+            } else {
+                userData.quitDays = parseInt(quitDaysValue) || 30;
+            }
+            
+            // Set dates
+            const today = new Date();
+            userData.startDate = today.toISOString();
+            userData.lastResetDate = today.toDateString();
+            userData.lastActiveDate = today.toDateString();
+            
+            saveUserData();
+            showDashboard();
+            updateDashboard();
+            showNotification(`مرحباً ${userData.name}! بدأنا رحلة التوقف عن التدخين معاً.`, 'success');
+        }
+
+        // Show dashboard and hide form
+        function showDashboard() {
+            inputForm.classList.add('hidden');
+            mainDashboard.classList.remove('hidden');
+            
+            const today = new Date();
+            const startDate = userData.startDate ? new Date(userData.startDate) : today;
+            const daysSinceStart = Math.floor((today - startDate) / (1000 * 60 * 60 * 24)) + 1;
+            
+            welcomeMessage.innerHTML = `
+                <div style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); padding: 15px; border-radius: 10px; border-right: 5px solid var(--success);">
+                    <h3 style="color: var(--dark); margin-bottom: 5px;">مرحباً ${userData.name}!</h3>
+                    <p style="color: var(--dark);">أنت تتوقع تدخين ${userData.dailyCigarettes} سيجارة يومياً.</p>
+                    <p style="color: var(--dark); margin-top: 5px; font-size: 0.9rem;">
+                        <i class="fas fa-fire"></i> الأيام المتتالية: ${userData.streakDays} يوم
+                    </p>
+                    <p style="color: var(--dark); margin-top: 5px; font-size: 0.9rem;">
+                        <i class="fas fa-calendar-alt"></i> بدأت الرحلة منذ: ${daysSinceStart} يوم
+                    </p>
+                    <p style="color: var(--dark); margin-top: 5px; font-size: 0.9rem;">
+                        <i class="fas fa-bullseye"></i> هدفك: ${userData.quitDays} يوم بدون تدخين
+                    </p>
+                </div>
+            `;
+        }
+
+        // Update dashboard with current data
+        function updateDashboard() {
+            expectedDailyEl.textContent = userData.dailyCigarettes;
+            smokedTodayEl.textContent = userData.smokedToday;
+            
+            const avoidedToday = userData.dailyCigarettes - userData.smokedToday;
+            avoidedTodayEl.textContent = avoidedToday > 0 ? avoidedToday : 0;
+            
+            // Calculate money saved based on cigarettes not smoked today
+            const pricePerCigarette = userData.packPrice / userData.cigarettesPerPack;
+            const moneySavedToday = (avoidedToday > 0 ? avoidedToday : 0) * pricePerCigarette;
+            
+            // Update total money saved (persistent)
+            if (!userData.totalMoneySaved) userData.totalMoneySaved = 0;
+            userData.totalMoneySaved = parseFloat((userData.totalMoneySaved + moneySavedToday).toFixed(2));
+            moneySavedEl.textContent = userData.totalMoneySaved.toFixed(2);
+            
+            // Calculate progress percentage
+            const progress = ((avoidedToday > 0 ? avoidedToday : 0) / userData.dailyCigarettes) * 100;
+            const progressValue = progress > 100 ? 100 : (progress < 0 ? 0 : progress);
+            progressPercent.textContent = `${progressValue.toFixed(1)}%`;
+            progressFill.style.width = `${progressValue}%`;
+            
+            // Update total cigarettes avoided (persistent)
+            if (!userData.totalCigarettesAvoided) userData.totalCigarettesAvoided = 0;
+            userData.totalCigarettesAvoided += (avoidedToday > 0 ? avoidedToday : 0);
+            
+            // Save today's data to history
+            saveDailyHistory();
+            
+            // Update monthly stats
+            updateMonthlyStats();
+            
+            // Update achievements
+            updateAchievements();
+            
+            // Update milestone progress
+            updateMilestoneProgress();
+            
+            saveUserData();
+        }
+
+        // Save daily history
+        function saveDailyHistory() {
+            const today = new Date().toDateString();
+            const history = JSON.parse(localStorage.getItem('smokingHistory') || '{}');
+            
+            const avoidedToday = userData.dailyCigarettes - userData.smokedToday;
+            const pricePerCigarette = userData.packPrice / userData.cigarettesPerPack;
+            const moneySavedToday = (avoidedToday > 0 ? avoidedToday : 0) * pricePerCigarette;
+            
+            history[today] = {
+                smoked: userData.smokedToday,
+                avoided: avoidedToday > 0 ? avoidedToday : 0,
+                moneySaved: moneySavedToday,
+                cravingsOvercome: userData.cravingOvercomes,
+                prayersCompleted: getCompletedPrayersCount(),
+                date: today
+            };
+            
+            localStorage.setItem('smokingHistory', JSON.stringify(history));
+        }
+
+        // Update monthly statistics
+        function updateMonthlyStats() {
+            const history = JSON.parse(localStorage.getItem('smokingHistory') || '{}');
+            const today = new Date();
+            const currentMonth = today.getMonth();
+            const currentYear = today.getFullYear();
+            
+            let monthlyStats = {
+                avoided: 0,
+                money: 0,
+                cravings: 0,
+                days: 0
+            };
+            
+            // جمع بيانات الشهر الحالي فقط
+            Object.values(history).forEach(day => {
+                const dayDate = new Date(day.date);
+                if (dayDate.getMonth() === currentMonth && dayDate.getFullYear() === currentYear) {
+                    monthlyStats.avoided += day.avoided;
+                    monthlyStats.money += day.moneySaved;
+                    monthlyStats.cravings += day.cravingsOvercome;
+                    monthlyStats.days++;
+                }
+            });
+            
+            userData.monthlyStats = monthlyStats;
+            
+            // Update UI
+            document.getElementById('monthlyDays').textContent = monthlyStats.days;
+            document.getElementById('monthlyAvoided').textContent = monthlyStats.avoided;
+            document.getElementById('monthlyMoney').textContent = monthlyStats.money.toFixed(2);
+            document.getElementById('monthlyCravings').textContent = monthlyStats.cravings;
+        }
+
+        // Calculate all-time statistics
+        function calculateAllTimeStats() {
+            const history = JSON.parse(localStorage.getItem('smokingHistory') || '{}');
+            
+            let allTimeStats = {
+                avoided: 0,
+                money: 0,
+                cravings: 0,
+                days: 0
+            };
+            
+            // جمع جميع البيانات
+            Object.values(history).forEach(day => {
+                allTimeStats.avoided += day.avoided;
+                allTimeStats.money += day.moneySaved;
+                allTimeStats.cravings += day.cravingsOvercome;
+                allTimeStats.days++;
+            });
+            
+            return allTimeStats;
+        }
+
+        // Handle smoking a cigarette
+        function handleSmoke() {
+            userData.smokedToday++;
+            updateDashboard();
+            
+            // Show notification with encouragement
+            showNotification(`سجلت سيجارة دخنتها. تذكر أن كل سيجارة تتجنبها هي خطوة نحو صحة أفضل!`, 'warning');
+            
+            // Reset streak if smoked more than half of daily limit
+            if (userData.smokedToday > userData.dailyCigarettes / 2) {
+                userData.streakDays = 0;
+                showNotification('حاول تقليل عدد السجائر للحفاظ على سلسلة الأيام المتتالية.', 'warning');
+            }
+        }
+
+        // Handle craving - show timer and increase craving overcomes
+        function handleCraving() {
+            // Increase craving overcomes counter
+            userData.cravingOvercomes++;
+            
+            // Update dashboard
+            updateDashboard();
+            
+            // Scroll to timer section
+            switchTab('tools');
+            startTimer();
+            
+            // Show notification
+            showNotification(`رائعة! التعامل مع الرغبة بالاسترخاء خطوة إيجابية. لقد تغلبت على ${userData.cravingOvercomes} رغبة حتى الآن.`, 'success');
+        }
+
+        // Reset day's smoking data
+        function resetDay() {
+            if (confirm('هل تريد إعادة ضبط عداد اليوم؟ سيتم حذف عدد السجائر التي دخنتها اليوم.')) {
+                userData.smokedToday = 0;
+                userData.lastResetDate = new Date().toDateString();
+                updateDashboard();
+                showNotification('تم إعادة ضبط عداد اليوم بنجاح.', 'success');
+            }
+        }
+
+        // Check if day has changed and reset if needed
+        function checkDayReset() {
+            const today = new Date().toDateString();
+            if (userData.lastResetDate !== today && userData.name) {
+                userData.smokedToday = 0;
+                userData.lastResetDate = today;
+                saveUserData();
+                updateDashboard();
+            }
+        }
+
+        // Update streak days
+        function updateStreak() {
+            if (!userData.lastActiveDate) return;
+            
+            const lastActive = new Date(userData.lastActiveDate);
+            const today = new Date();
+            const diffTime = Math.abs(today - lastActive);
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            
+            // If last active was yesterday, increase streak
+            if (diffDays === 1) {
+                userData.streakDays++;
+            } 
+            // If more than 1 day passed, reset streak
+            else if (diffDays > 1) {
+                userData.streakDays = 1;
+            }
+            
+            userData.lastActiveDate = today.toDateString();
+            saveUserData();
+        }
+
+        // Timer functions
+        function startTimer() {
+            if (timerRunning) return;
+            
+            timerRunning = true;
+            startTimerBtn.classList.add('hidden');
+            pauseTimerBtn.classList.remove('hidden');
+            
+            breathingPhase = 'inhale';
+            phaseSeconds = 4;
+            updateBreathingPhase();
+            breathingCircle.style.animation = 'breathe 4s infinite ease-in-out';
+            
+            timerInterval = setInterval(() => {
+                timerSeconds--;
+                
+                // Update breathing phase
+                phaseSeconds--;
+                if (phaseSeconds <= 0) {
+                    switch (breathingPhase) {
+                        case 'inhale': 
+                            breathingPhase = 'hold';
+                            phaseSeconds = 4;
+                            break;
+                        case 'hold': 
+                            breathingPhase = 'exhale';
+                            phaseSeconds = 4;
+                            break;
+                        case 'exhale': 
+                            breathingPhase = 'inhale';
+                            phaseSeconds = 4;
+                            break;
+                    }
+                    updateBreathingPhase();
+                }
+                
+                // Update timer display
+                const minutes = Math.floor(timerSeconds / 60);
+                const seconds = timerSeconds % 60;
+                timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                // Timer finished
+                if (timerSeconds <= 0) {
+                    stopTimer();
+                    showNotification('تم إكمال تمرين الاسترخاء بنجاح! نأمل أن تشعر بتحسن.', 'success');
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            if (!timerRunning) return;
+            
+            timerRunning = false;
+            clearInterval(timerInterval);
+            startTimerBtn.classList.remove('hidden');
+            pauseTimerBtn.classList.add('hidden');
+            breathingCircle.style.animation = 'none';
+            breathingPhaseEl.textContent = 'مؤقت';
+        }
+
+        function stopTimer() {
+            timerRunning = false;
+            clearInterval(timerInterval);
+            timerSeconds = 300;
+            timerDisplay.textContent = '05:00';
+            startTimerBtn.classList.remove('hidden');
+            pauseTimerBtn.classList.add('hidden');
+            breathingCircle.style.animation = 'none';
+            breathingPhaseEl.textContent = 'استعد للبدء';
+            breathingPhase = 'inhale';
+            phaseSeconds = 4;
+        }
+
+        function updateBreathingPhase() {
+            let phaseText = '';
+            let phaseIcon = '';
+            
+            switch (breathingPhase) {
+                case 'inhale':
+                    phaseText = 'شهيق';
+                    phaseIcon = '⬆️';
+                    break;
+                case 'hold':
+                    phaseText = 'حبس النفس';
+                    phaseIcon = '⏸️';
+                    break;
+                case 'exhale':
+                    phaseText = 'زفير';
+                    phaseIcon = '⬇️';
+                    break;
+            }
+            
+            breathingPhaseEl.textContent = `${phaseIcon} ${phaseText} (${phaseSeconds} ثانية)`;
+        }
+
+        // Tips rotation
+        function rotateTips() {
+            setInterval(() => {
+                const tips = document.querySelectorAll('.tip');
+                tips[currentTipIndex].classList.remove('active');
+                currentTipIndex = (currentTipIndex + 1) % tips.length;
+                tips[currentTipIndex].classList.add('active');
+            }, 60000);
+        }
+
+        // Todo list functions
+        function addTodo() {
+            const todoText = todoInput.value.trim();
+            if (!todoText) return;
+            
+            const todoId = Date.now();
+            const todoItem = {
+                id: todoId,
+                text: todoText,
+                completed: false,
+                createdAt: new Date().toISOString()
+            };
+            
+            saveTodoItem(todoItem);
+            renderTodoItem(todoItem);
+            todoInput.value = '';
+            charCounter.textContent = '0/100';
+            todoInput.focus();
+            showNotification('تم إضافة نشاط جديد إلى قائمة مكافحة الرغبة.', 'info');
+        }
+
+        function saveTodoItem(todo) {
+            const todos = getTodos();
+            todos.push(todo);
+            localStorage.setItem('antiSmokingTodos', JSON.stringify(todos));
+        }
+
+        function getTodos() {
+            const todos = localStorage.getItem('antiSmokingTodos');
+            return todos ? JSON.parse(todos) : [];
+        }
+
+        function loadTodoList() {
+            const todos = getTodos();
+            todoList.innerHTML = '';
+            todos.forEach(todo => renderTodoItem(todo));
+        }
+
+        function renderTodoItem(todo) {
+            const todoEl = document.createElement('div');
+            todoEl.className = `todo-item ${todo.completed ? 'completed' : ''}`;
+            todoEl.dataset.id = todo.id;
+            
+            todoEl.innerHTML = `
+                <div class="todo-text">${todo.text}</div>
+                <div class="todo-actions">
+                    <button class="complete-btn" style="background: var(--success);">
+                        <i class="fas fa-check"></i> ${todo.completed ? 'إلغاء' : 'إكمال'}
+                    </button>
+                    <button class="delete-btn" style="background: var(--danger);">
+                        <i class="fas fa-trash"></i> حذف
+                    </button>
+                </div>
+            `;
+            
+            // Add event listeners to buttons
+            const completeBtn = todoEl.querySelector('.complete-btn');
+            const deleteBtn = todoEl.querySelector('.delete-btn');
+            
+            completeBtn.addEventListener('click', () => toggleTodoComplete(todo.id));
+            deleteBtn.addEventListener('click', () => deleteTodoItem(todo.id));
+            
+            todoList.appendChild(todoEl);
+        }
+
+        function toggleTodoComplete(id) {
+            const todos = getTodos();
+            const todoIndex = todos.findIndex(todo => todo.id === id);
+            
+            if (todoIndex !== -1) {
+                todos[todoIndex].completed = !todos[todoIndex].completed;
+                localStorage.setItem('antiSmokingTodos', JSON.stringify(todos));
+                loadTodoList();
+                
+                const message = todos[todoIndex].completed 
+                    ? 'ممتاز! لقد أنجزت نشاطاً بديلاً عن التدخين.' 
+                    : 'تم إلغاء إكمال النشاط.';
+                showNotification(message, 'info');
+            }
+        }
+
+        function deleteTodoItem(id) {
+            const todos = getTodos();
+            const filteredTodos = todos.filter(todo => todo.id !== id);
+            localStorage.setItem('antiSmokingTodos', JSON.stringify(filteredTodos));
+            loadTodoList();
+            showNotification('تم حذف النشاط من القائمة.', 'info');
+        }
+
+        // Prayer tracker functions
+        function loadPrayerTracker() {
+            const prayers = [
+                { id: 'fajr', name: 'الفجر', completed: false },
+                { id: 'dhuhr', name: 'الظهر', completed: false },
+                { id: 'asr', name: 'العصر', completed: false },
+                { id: 'maghrib', name: 'المغرب', completed: false },
+                { id: 'isha', name: 'العشاء', completed: false }
+            ];
+            
+            // Load saved prayer states
+            const savedPrayers = localStorage.getItem('antiSmokingPrayers');
+            let prayerStates = savedPrayers ? JSON.parse(savedPrayers) : {};
+            
+            prayerList.innerHTML = '';
+            prayers.forEach(prayer => {
+                const isCompleted = prayerStates[prayer.id] || false;
+                
+                const prayerEl = document.createElement('div');
+                prayerEl.className = `prayer-item ${isCompleted ? 'completed' : ''}`;
+                prayerEl.dataset.id = prayer.id;
+                
+                prayerEl.innerHTML = `
+                    <div class="prayer-name">${prayer.name}</div>
+                    <div class="prayer-checkbox"></div>
+                `;
+                
+                prayerEl.addEventListener('click', () => togglePrayer(prayer.id));
+                prayerList.appendChild(prayerEl);
+            });
+        }
+
+        function togglePrayer(prayerId) {
+            const savedPrayers = localStorage.getItem('antiSmokingPrayers');
+            let prayerStates = savedPrayers ? JSON.parse(savedPrayers) : {};
+            
+            prayerStates[prayerId] = !prayerStates[prayerId];
+            localStorage.setItem('antiSmokingPrayers', JSON.stringify(prayerStates));
+            
+            // Update UI
+            const prayerEl = document.querySelector(`.prayer-item[data-id="${prayerId}"]`);
+            prayerEl.classList.toggle('completed');
+            
+            // Show notification
+            const prayerName = prayerEl.querySelector('.prayer-name').textContent;
+            const message = prayerStates[prayerId] 
+                ? `تم تسجيل صلاة ${prayerName} بنجاح!` 
+                : `تم إلغاء تسجيل صلاة ${prayerName}`;
+            showNotification(message, 'info');
+            
+            // Update dashboard to recalculate prayers
+            updateDashboard();
+        }
+
+        function getCompletedPrayersCount() {
+            const savedPrayers = localStorage.getItem('antiSmokingPrayers');
+            if (!savedPrayers) return 0;
+            
+            const prayerStates = JSON.parse(savedPrayers);
+            return Object.values(prayerStates).filter(completed => completed).length;
+        }
+
+        // Achievements functions
+        function updateAchievements() {
+            if (currentPeriod === 'monthly') {
+                // Show monthly stats
+                achievementAvoided.textContent = userData.monthlyStats.avoided;
+                achievementMoney.textContent = userData.monthlyStats.money.toFixed(2);
+                achievementCravings.textContent = userData.monthlyStats.cravings;
+                achievementStreak.textContent = userData.streakDays;
+            } else {
+                // Show all-time stats
+                const allTimeStats = calculateAllTimeStats();
+                achievementAvoided.textContent = allTimeStats.avoided;
+                achievementMoney.textContent = allTimeStats.money.toFixed(2);
+                achievementCravings.textContent = allTimeStats.cravings;
+                achievementStreak.textContent = userData.streakDays;
+                
+                // Update total stats in UI
+                document.getElementById('totalDays').textContent = allTimeStats.days;
+                document.getElementById('totalAvoided').textContent = allTimeStats.avoided;
+                document.getElementById('totalMoney').textContent = allTimeStats.money.toFixed(2);
+                document.getElementById('totalCravings').textContent = allTimeStats.cravings;
+            }
+        }
+
+        // Milestones functions
+        function renderMilestones() {
+            milestonesList.innerHTML = '';
+            
+            milestones.forEach(milestone => {
+                let progress = 0;
+                let isUnlocked = false;
+                
+                // Calculate progress based on milestone type
+                switch(milestone.type) {
+                    case 'days':
+                        progress = userData.streakDays;
+                        isUnlocked = userData.streakDays >= milestone.threshold;
+                        break;
+                    case 'money':
+                        progress = userData.totalMoneySaved;
+                        isUnlocked = userData.totalMoneySaved >= milestone.threshold;
+                        break;
+                    case 'cigarettes':
+                        progress = userData.totalCigarettesAvoided;
+                        isUnlocked = userData.totalCigarettesAvoided >= milestone.threshold;
+                        break;
+                    case 'cravings':
+                        progress = userData.cravingOvercomes;
+                        isUnlocked = userData.cravingOvercomes >= milestone.threshold;
+                        break;
+                }
+                
+                const progressPercent = Math.min(100, (progress / milestone.threshold) * 100);
+                
+                const milestoneEl = document.createElement('div');
+                milestoneEl.className = `milestone ${isUnlocked ? 'unlocked' : ''}`;
+                
+                milestoneEl.innerHTML = `
+                    <div class="milestone-icon">
+                        <i class="fas ${isUnlocked ? 'fa-trophy' : 'fa-flag'}"></i>
+                    </div>
+                    <div class="milestone-content">
+                        <div class="milestone-title">${milestone.title}</div>
+                        <div class="milestone-desc">${milestone.description}</div>
+                        <div style="margin-top: 8px; background: #e0e0e0; height: 6px; border-radius: 3px; overflow: hidden;">
+                            <div style="width: ${progressPercent}%; height: 100%; background: ${isUnlocked ? 'var(--success)' : 'var(--secondary)'}; transition: width 1s ease;"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 5px; font-size: 0.8rem; color: var(--gray);">
+                            <span>${progress} / ${milestone.threshold}</span>
+                            <span>${isUnlocked ? 'مكتمل ✓' : 'قيد التقدم'}</span>
+                        </div>
+                    </div>
+                `;
+                
+                milestonesList.appendChild(milestoneEl);
+            });
+        }
+
+        function updateMilestoneProgress() {
+            // Check for newly unlocked milestones
+            const previouslyUnlocked = JSON.parse(localStorage.getItem('unlockedMilestones') || '[]');
+            const newlyUnlocked = [];
+            
+            milestones.forEach(milestone => {
+                let progress = 0;
+                
+                switch(milestone.type) {
+                    case 'days': progress = userData.streakDays; break;
+                    case 'money': progress = userData.totalMoneySaved; break;
+                    case 'cigarettes': progress = userData.totalCigarettesAvoided; break;
+                    case 'cravings': progress = userData.cravingOvercomes; break;
+                }
+                
+                if (progress >= milestone.threshold && !previouslyUnlocked.includes(milestone.id)) {
+                    newlyUnlocked.push(milestone.id);
+                }
+            });
+            
+            // If new milestones unlocked, show notification
+            if (newlyUnlocked.length > 0) {
+                const unlockedMilestones = previouslyUnlocked.concat(newlyUnlocked);
+                localStorage.setItem('unlockedMilestones', JSON.stringify(unlockedMilestones));
+                
+                newlyUnlocked.forEach(milestoneId => {
+                    const milestone = milestones.find(m => m.id === milestoneId);
+                    if (milestone) {
+                        showNotification(`🎉 مبروك! لقد حققت إنجاز: ${milestone.title}`, 'success');
+                    }
+                });
+                
+                renderMilestones();
+            }
+        }
+
+        // Courses functions
+        function renderCourses() {
+            coursesList.innerHTML = '';
+            
+            courses.forEach(course => {
+                const courseEl = document.createElement('div');
+                courseEl.className = 'video-item';
+                
+                courseEl.innerHTML = `
+                    <img src="${course.thumbnail}" alt="${course.title}" class="video-thumbnail" onerror="this.src='https://via.placeholder.com/300x180/2d6a4f/ffffff?text=Video'">
+                    <div class="video-info">
+                        <h4>${course.title}</h4>
+                        <p>${course.description}</p>
+                        <a href="${course.url}" target="_blank" class="watch-btn">
+                            <i class="fas fa-play"></i> مشاهدة الفيديو
+                        </a>
+                    </div>
+                `;
+                
+                coursesList.appendChild(courseEl);
+            });
+        }
+
+        // Tab switching
+        function switchTab(tabId) {
+            // Update tabs
+            tabs.forEach(tab => {
+                if (tab.getAttribute('data-tab') === tabId) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+            
+            // Update tab contents
+            tabContents.forEach(content => {
+                if (content.id === `${tabId}Tab`) {
+                    content.classList.add('active');
+                } else {
+                    content.classList.remove('active');
+                }
+            });
+            
+            // If switching to achievements tab, update achievements display
+            if (tabId === 'achievements') {
+                updateAchievements();
+            }
+        }
+
+        // Reset all data
+        function resetAllData() {
+            if (confirm('هل أنت متأكد من إعادة ضبط جميع البيانات؟ سيتم حذف كل التقدم والإنجازات.')) {
+                localStorage.clear();
+                userData = {
+                    name: '',
+                    dailyCigarettes: 0,
+                    packPrice: 0,
+                    cigarettesPerPack: 0,
+                    quitDays: 30,
+                    smokedToday: 0,
+                    lastResetDate: null,
+                    totalMoneySaved: 0,
+                    totalCigarettesAvoided: 0,
+                    cravingOvercomes: 0,
+                    streakDays: 0,
+                    lastActiveDate: null,
+                    startDate: null,
+                    monthlyStats: {
+                        avoided: 0,
+                        money: 0,
+                        cravings: 0,
+                        days: 0
+                    }
+                };
+                
+                inputForm.classList.remove('hidden');
+                mainDashboard.classList.add('hidden');
+                userForm.reset();
+                
+                showNotification('تم إعادة ضبط جميع البيانات بنجاح.', 'info');
+            }
+        }
+
+        // Save user data to localStorage
+        function saveUserData() {
+            localStorage.setItem('antiSmokingUserData', JSON.stringify(userData));
+        }
+
+        // Load user data from localStorage
+        function loadUserData() {
+            const savedData = localStorage.getItem('antiSmokingUserData');
+            if (savedData) {
+                userData = JSON.parse(savedData);
+            }
+        }
+
+        // Notification system
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            
+            let icon = 'info-circle';
+            if (type === 'success') icon = 'check-circle';
+            if (type === 'warning') icon = 'exclamation-circle';
+            
+            notification.innerHTML = `
+                <i class="fas fa-${icon}"></i>
+                <div>${message}</div>
+            `;
+            
+            document.getElementById('notificationContainer').appendChild(notification);
+            
+            // Show notification with animation
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 10);
+            
+            // Hide notification after 5 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 500);
+            }, 5000);
+        }
+
+        // Global function for tab switching from footer links
+        window.switchTab = switchTab;
+    </script>
+</body>
+</html>
